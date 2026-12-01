@@ -20,7 +20,7 @@
 		<RepositoryUrl>https://github.com/compila-ltd/Compila.Net.Utils</RepositoryUrl>
 		<RepositoryBranch>master</RepositoryBranch>
 		<PackageId>Compila.Net.Utils</PackageId>
-		<Version>1.10.1</Version>
+		<Version>1.10.2</Version>
 		<Authors>Eyonys Gonzalez Marcaida</Authors>
 		<Company>Compila</Company>
 		<PackageDescription>Utils for Compila development projects.</PackageDescription>
@@ -44,11 +44,11 @@
 		<None Include="icon.png" Pack="true" PackagePath="" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DotNet.ReproducibleBuilds" Version="2.0.2">
+		<PackageReference Include="DotNet.ReproducibleBuilds" Version="2.0.5">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="RestSharp" Version="114.0.0" />
+		<PackageReference Include="RestSharp" Version="114.1.0" />
 	</ItemGroup>
 
 	<ItemGroup>

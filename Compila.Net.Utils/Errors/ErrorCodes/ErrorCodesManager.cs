@@ -14,10 +14,7 @@
 
         public string GetError(string errorCode)
         {
-            if (ContainsKey(errorCode))
-                return this[errorCode];
-
-            return "unknown_error";
+            return TryGetValue(errorCode, out var error) ? error : "unknown_error";
         }
     }
 }

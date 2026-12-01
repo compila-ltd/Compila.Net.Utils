@@ -16,7 +16,8 @@ namespace Compila.Net.Utils.Errors
 			StatusCode = statusCode;
 		}
 
-		public override string ToString() => JsonSerializer.Serialize(this);
+		// Serialize using the runtime type so derived properties (errorCode, errors) are included.
+		public override string ToString() => JsonSerializer.Serialize(this, GetType());
 	}
 
 	public class ErrorDetails : ErrorDetailsBase
@@ -27,7 +28,7 @@ namespace Compila.Net.Utils.Errors
 	public class ErrorDetailsList : ErrorDetailsBase
 	{
 		[JsonPropertyName("errors")]
-		public List<string> Errors { get; set; } = new List<string>();
+		public List<string> Errors { get; set; } = [];
 
 		public ErrorDetailsList(string message, int statusCode) : base(message, statusCode) { }
 	}

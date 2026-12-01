@@ -20,18 +20,24 @@ namespace Compila.Net.Utils.Http
             restClient = new RestClient(options);
         }
 
-        protected async Task<RestResponse<T>> ExecuteAsync<T>(BaseRequest request) where T : new()
+        protected Task<RestResponse<T>> ExecuteAsync<T>(BaseRequest request) where T : new()
+            => ExecuteAsync<T>(request, CancellationToken.None);
+
+        protected async Task<RestResponse<T>> ExecuteAsync<T>(BaseRequest request, CancellationToken cancellationToken) where T : new()
         {
             request = TransformHeaders(request);
-            var response = await restClient.ExecuteAsync<T>(request.RestRequest);
+            var response = await restClient.ExecuteAsync<T>(request.RestRequest, cancellationToken);
 
             return response;
         }
 
-        protected async Task<RestResponse> ExecuteAsync(BaseRequest request)
+        protected Task<RestResponse> ExecuteAsync(BaseRequest request)
+            => ExecuteAsync(request, CancellationToken.None);
+
+        protected async Task<RestResponse> ExecuteAsync(BaseRequest request, CancellationToken cancellationToken)
         {
             request = TransformHeaders(request);
-            var response = await restClient.ExecuteAsync(request.RestRequest);
+            var response = await restClient.ExecuteAsync(request.RestRequest, cancellationToken);
 
             return response;
         }

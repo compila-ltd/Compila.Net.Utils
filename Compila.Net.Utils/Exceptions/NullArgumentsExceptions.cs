@@ -7,10 +7,11 @@
 
     public class InternalNullArgumentException : ArgumentNullException
     {
-        bool _isInternal = true;
+        public bool IsInternal { get; }
+
         public InternalNullArgumentException(string message, bool isInternal = true) : base(message: message, null)
         {
-            _isInternal = isInternal;
+            IsInternal = isInternal;
         }
     }
 }

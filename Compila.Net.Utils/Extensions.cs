@@ -6,8 +6,12 @@ namespace Compila.Net.Utils
 	{
 		public static decimal TruncateDecimal(this decimal @this, int places, bool parseDecimals = false)
 		{
-			var multipler = (int)Math.Pow(10, places);
-			var truncated = decimal.Truncate(@this * multipler) / multipler;
+			ArgumentOutOfRangeException.ThrowIfNegative(places);
+			ArgumentOutOfRangeException.ThrowIfGreaterThan(places, 28);
+
+			// Rounding toward zero is a truncation that never overflows; dividing by 1.000…m
+			// strips trailing zeros (e.g. 1.50 -> 1.5), as the previous implementation did.
+			var truncated = decimal.Round(@this, places, MidpointRounding.ToZero) / 1.0000000000000000000000000000m;
 
 			if (parseDecimals)
 				return decimal.Parse(truncated.ToString($"F{places}"));
@@ -17,7 +21,7 @@ namespace Compila.Net.Utils
 
 		public static int DecimalPlaces(this decimal @this)
 		{
-			return BitConverter.GetBytes(decimal.GetBits(@this)[3])[2];
+			return @this.Scale;
 		}
 
 		public static string Base64Encode(this string @this)

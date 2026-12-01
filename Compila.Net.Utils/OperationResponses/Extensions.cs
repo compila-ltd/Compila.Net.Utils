@@ -9,7 +9,7 @@
                 return okResponse.Result;
             }
 
-            throw new InvalidOperationException($"Response is not of type SuccessfulOperation<{nameof(TResultType)}>");
+            throw new InvalidOperationException($"Response is not of type SuccessfulOperationResponse<{typeof(TResultType).Name}>");
         }
     }
 }

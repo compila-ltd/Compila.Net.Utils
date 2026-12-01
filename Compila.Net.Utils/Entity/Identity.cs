@@ -28,12 +28,13 @@
 
         public override bool Equals(object? anotherObject)
         {
-            return Equals(anotherObject as Identity ?? throw new Exception("Object to compare is not of Identity type."));
+            return Equals(anotherObject as Identity);
         }
 
+        // Must be consistent with Equals, which only compares Id.
         public override int GetHashCode()
         {
-            return (GetType().GetHashCode() * 907) + Id.GetHashCode();
+            return Id.GetHashCode();
         }
 
         public override string ToString()
