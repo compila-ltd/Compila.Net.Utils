@@ -188,6 +188,9 @@ jobs:
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     needs: [ determine_framework, validate_nuget, run_test ]
+    permissions:
+      contents: read
+      id-token: write # Required for NuGet Trusted Publishing (GitHub OIDC token)
     steps:
       # Download the NuGet package created in the previous job
       - uses: actions/download-artifact@v8
@@ -201,11 +204,24 @@ jobs:
         with:
           dotnet-version: ${{ needs.determine_framework.outputs.dotnet_version }}
 
+      # Trusted Publishing: exchange the GitHub OIDC token for a short-lived (1 hour) NuGet API key.
+      # Requires a Trusted Publishing policy on nuget.org for this repository and workflow file
+      # (publish-nugetorg.yml), and the NUGET_USER secret with the nuget.org profile name (not the email).
+      # https://learn.microsoft.com/nuget/nuget-org/trusted-publishing
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: nuget_login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       # Publish all NuGet packages to NuGet.org
       # Use --skip-duplicate to prevent errors if a package with the same version already exists.
       # If you retry a failed workflow, already published packages will be skipped without error.
       - name: Publish NuGet package
+        env:
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
         run: |
           foreach($file in (Get-ChildItem "${{ env.NuGetDirectory }}" -Recurse -Include *.nupkg)) {
-              dotnet nuget push $file --api-key "${{ secrets.NUGET_APIKEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+              dotnet nuget push $file --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
